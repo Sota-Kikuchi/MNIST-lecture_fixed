@@ -1,2 +1,1 @@
-def hello() -> str:
-    return "Hello from mnist-classifier!"
+"""MNISTの手書き数字を分類するためのパッケージ."""
