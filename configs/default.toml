@@ -1,0 +1,10 @@
+# 学習の設定 (値は元コードのデフォルト値と同じ)
+seed = 1                # 乱数のシード
+epochs = 14             # 学習のエポック数
+train_batch_size = 64   # 学習時のバッチサイズ
+test_batch_size = 1000  # 評価時のバッチサイズ
+learning_rate = 1.0     # Adadeltaの学習率
+lr_decay_gamma = 0.7    # 1エポックごとに学習率に掛ける係数
+log_interval = 10       # 何バッチごとに損失を表示するか
+use_accelerator = true  # GPUなどが使える場合に使うか
+save_model = true       # 学習済みモデルを保存するか
