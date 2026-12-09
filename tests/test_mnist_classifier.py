@@ -53,4 +53,3 @@ def test_set_seed_makes_results_reproducible() -> None:
 
     # Assert
     assert torch.equal(first, second)
-    
