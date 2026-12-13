@@ -1,4 +1,4 @@
-"""実験設定の読み込み."""
+# 実験設定の読み込み
 
 import tomllib
 from dataclasses import dataclass
@@ -7,7 +7,7 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class TrainConfig:
-    """学習に使うハイパーパラメータなどの設定."""
+    """学習のハイパーパラメータの設定"""
 
     seed: int
     epochs: int
@@ -21,10 +21,8 @@ class TrainConfig:
 
 
 def load_config(config_path: Path) -> TrainConfig:
-    """TOML形式の設定ファイルを読み込み、TrainConfigを返す.
-
-    設定ファイルに足りない項目や余分な項目があるとエラーになる.
-    """
+    """TOML形式の設定ファイルを読み込み、TrainConfigを返す
+    設定ファイルに過不足がある場合にエラー"""
     with config_path.open("rb") as config_file:
         config_values = tomllib.load(config_file)
     return TrainConfig(**config_values)

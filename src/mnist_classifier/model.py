@@ -1,4 +1,4 @@
-"""MNIST分類用のモデルの定義."""
+# MNIST分類用のモデルの定義
 
 import torch
 from torch import nn
@@ -7,10 +7,7 @@ NUM_CLASSES = 10
 
 
 class MnistCnn(nn.Module):
-    """MNISTの画像を10クラスに分類する畳み込みニューラルネットワーク.
-
-    構造は元コード (pytorch/examples の Net) と同じ.
-    """
+    """MNISTの画像を10クラスに分類する畳み込みニューラルネットワーク"""
 
     def __init__(self, num_classes: int = NUM_CLASSES) -> None:
         super().__init__()
@@ -23,7 +20,7 @@ class MnistCnn(nn.Module):
         self.fc2 = nn.Linear(in_features=128, out_features=num_classes)
 
     def forward(self, images: torch.Tensor) -> torch.Tensor:
-        """画像のバッチ (N, 1, 28, 28) を受け取り、各クラスの対数確率 (N, 10) を返す."""
+        """画像のバッチを受け取り、各クラスの対数確率を返す"""
         x = torch.relu(self.conv1(images))
         x = torch.relu(self.conv2(x))
         x = torch.max_pool2d(x, kernel_size=2)

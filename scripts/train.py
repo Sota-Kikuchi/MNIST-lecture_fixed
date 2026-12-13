@@ -1,9 +1,8 @@
-"""MNISTの分類モデルを学習・評価し、結果を保存するスクリプト.
+# MNISTの分類モデルを学習・評価し、結果を保存するスクリプト
 
-実行例:
-    uv run scripts/train.py                              # configs/default.toml で学習
-    uv run scripts/train.py --config configs/debug.toml  # 1エポックだけ動作確認
-"""
+# 実行方法
+# uv run scripts/train.py       configs/default.toml で学習
+# uv run scripts/train.py --config configs/debug.toml   1エポックだけ
 
 import argparse
 from dataclasses import asdict
@@ -20,7 +19,6 @@ from mnist_classifier.model import MnistCnn
 from mnist_classifier.training import train_one_epoch
 from mnist_classifier.utils import get_git_commit_hash, save_json, select_device, set_seed
 
-# このファイル (scripts/train.py) の1つ上の階層がプロジェクトのルート
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 MODELS_DIR = PROJECT_ROOT / "models"
@@ -29,7 +27,7 @@ DEFAULT_CONFIG_PATH = PROJECT_ROOT / "configs" / "default.toml"
 
 
 def parse_args() -> argparse.Namespace:
-    """コマンドライン引数を読み込む."""
+    """コマンドライン引数を読み込む"""
     parser = argparse.ArgumentParser(description="MNISTの分類モデルを学習する")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH, help="設定ファイルのパス")
     parser.add_argument("--dry-run", action="store_true", help="1バッチだけ学習して動作確認する")
@@ -102,7 +100,6 @@ def main() -> None:
         },
         run_dir / "results.json",
     )
-
     if config.save_model:
         MODELS_DIR.mkdir(exist_ok=True)
         model_path = MODELS_DIR / f"mnist_cnn_{run_name}.pt"

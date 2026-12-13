@@ -1,4 +1,4 @@
-"""モデルの性能評価."""
+# モデルの性能評価
 
 from dataclasses import dataclass
 
@@ -9,7 +9,7 @@ from torch.utils.data import DataLoader
 
 @dataclass
 class EvaluationResult:
-    """評価結果をまとめたデータ."""
+    """評価結果をまとめたデータ"""
 
     average_loss: float
     num_correct: int
@@ -17,12 +17,12 @@ class EvaluationResult:
 
     @property
     def accuracy(self) -> float:
-        """正解率 (0〜1)."""
+        """正解率 (0〜1で判定)"""
         return self.num_correct / self.num_samples
 
 
 def evaluate(model: nn.Module, data_loader: DataLoader, device: torch.device) -> EvaluationResult:
-    """データセット全体でモデルを評価し、平均損失と正解数を返す."""
+    """データセット全体でモデルを評価し、平均損失と正解数を返す"""
     model.eval()
     total_loss = 0.0
     num_correct = 0

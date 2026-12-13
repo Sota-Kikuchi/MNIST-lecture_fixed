@@ -1,4 +1,4 @@
-"""モデルの学習処理."""
+# モデルの学習処理
 
 import torch
 from torch import nn
@@ -14,7 +14,7 @@ def train_one_epoch(
     log_interval: int = 10,
     dry_run: bool = False,
 ) -> float:
-    """モデルを1エポック分学習し、学習データでの平均損失を返す."""
+    """1エポック学習し、学習データでの平均損失を返す"""
     model.train()
     total_loss = 0.0
     num_samples = 0
